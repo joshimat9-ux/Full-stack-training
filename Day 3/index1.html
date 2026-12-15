@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Employee Directory</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }   
+
+         .page-header {
+      padding: 18px 28px 10px;
+      background: #f0f5fa;
+    }
+
+     h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      min-height: calc(100vh - 62px);
+    }
+
+    .sidebar {
+      padding: 20px 15px;
+      color: #fff;
+      background: #1d3d62;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 22px;
+      font-size: 20px;
+    }
+
+    .sidebar ul {
+      display: grid;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+     .sidebar a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+     main {
+      min-width: 0;
+      padding: 12px 32px 32px 19px;
+    }
+
+     .controls,
+    form {
+      margin-bottom: 12px;
+      padding: 14px;
+      border: 1px solid #cbd6e3;
+      border-radius: 7px;
+      background: #fff;
+    }
+
+     .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+     form h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+     .fields {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+     label {
+      display: grid;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+     input,
+    select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid #c5d0dc;
+      border-radius: 4px;
+      color: inherit;
+      background: #fff;
+      font: inherit;
+    }
+
+     button {
+      padding: 9px 13px;
+      border: 1px solid #1d3d62;
+      border-radius: 4px;
+      color: #fff;
+      background: #1d3d62;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+     .delete-button {
+      padding: 6px 10px;
+      border-color: #9a2e2e;
+      color: #9a2e2e;
+      background: #fff;
+    }
+
+     a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    .table-scroll:focus-visible {
+      outline: 3px solid #e08b00;
+      outline-offset: 2px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+
+     .summary article {
+      min-height: 60px;
+      padding: 16px 9px;
+      border: 1px solid #c5d2e0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+     .summary span {
+      margin-left: 7px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      background: #fff;
+    }
+
+     table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+     caption {
+      padding: 0 0 8px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+     th,
+    td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #dce5ef;
+    }
+
+     th {
+      background: #dce6f2;
+      font-weight: 700;
+    }
+
+     .status {
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: #dce6f2;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+     .status.active {
+      color: #17643a;
+      background: #d9f1e3;
+    }
+
+    .status.inactive {
+      color: #6f4d00;
+      background: #f7eccd;
+    }
+
+      .message {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 5px;
+      background: #fff;
+    }
+
+     .message.error {
+      color: #8d1d1d;
+      border: 1px solid #d8aaaa;
+    }
+
+     @media (max-width: 700px) {
+      .page-header {
+        padding: 16px;
+      }
+
+        h1 {
+        font-size: 24px;
+      }
+
+      
+      .layout {
+        display: block;
+        min-height: calc(100vh - 62px);
+      }
+
+       .sidebar {
+        padding: 12px 16px;
+      }
+
+        .sidebar h2 {
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+       .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+      }
+
+        main {
+        padding: 14px 12px 24px;
+      }
+
+        .controls,
+      .fields,
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+       .summary {
+        gap: 8px;
+      }
+
+       .summary article {
+        min-height: auto;
+        padding: 12px;
+      }
+
+     }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Interactive Employee Directory</h1>
+    </header>
+    <div class ="layout">
+        <nav class="sidebar" aria-label="Workspace Navigation">
+        <h2>WORKSPACE</h2>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Employees</a></li>
+            </ul>
+        </nav>
+        <main>
+            <div class="controls" aria-label="Employee search and department filter">
+                <label for="search-name">Search name
+                    <input type="text" id="search-name" placeholder="Search name">
+                </label>
+                <label for="department-filter">Department
+                 <select id="department-filter">
+                    <option value="All">All departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Support">Support</option>
+                 </select>
+                </label>
+            </div>
+
+            <form id="employee-form">
+                <h2>Add Employee</h2>
+                <div class="fields">
+                    <label for="name">Name
+                        <input type="text" id="name" name="name" placeholder="Enter name" required>
+                    </label>
+                    <label for="email">Email
+                        <input type="email" id="email" name="email" placeholder="name@example.test" required>
+                    </label>
+                    <label for="department">Department:
+                        <select id="department" name="department" required>
+                            <option value="" selected disabled>Select department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Support">Support</option>
+                        </select>
+                    </label>
+                </div>
+                    <button type="submit">Add Employee</button>
+            </form>
+
+            <p id="load-message" class="message" role="status" aria-live="polite">Loading employees...</p>
+
+            <section class="summary" id="summary" aria-label="Employee summary">
+                <article>Total <span id="total-count">0</span></article>
+                <article>Active <span id="active-count">0</span></article>
+                <article>Inactive <span id="inactive-count">0</span></article>
+            </section>
+
+            <section id="employees" aria-label="Employee list">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable employee table">
+                <table>
+                    <caption>Employee list</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="employee-table-body"></tbody>
+                </table>
+                </div>
+            </section>
+            </main>
+            </div>
+
+             <script>
+    const tableBody = document.querySelector("#employee-table-body");
+    const searchInput = document.querySelector("#search-name");
+    const departmentFilter = document.querySelector("#department-filter");
+    const employeeForm = document.querySelector("#employee-form");
+    const emailInput = document.querySelector("#email");
+    const loadMessage = document.querySelector("#load-message");
+    const totalCount = document.querySelector("#total-count");
+    const activeCount = document.querySelector("#active-count");
+    const inactiveCount = document.querySelector("#inactive-count");
+
+    let employees = [];
+
+    function updateCounts() {
+      totalCount.textContent = employees.length;
+      activeCount.textContent = employees.filter(employee => employee.status === "Active").length;
+      inactiveCount.textContent = employees.filter(employee => employee.status === "Inactive").length;
+    }
+
+    function renderEmployees() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedDepartment = departmentFilter.value;
+      const visibleEmployees = employees.filter(employee => {
+        const nameMatches = employee.name.toLowerCase().includes(query);
+        const departmentMatches = selectedDepartment === "All" || employee.department === selectedDepartment;
+        return nameMatches && departmentMatches;
+      });
+
+      tableBody.replaceChildren();
+
+      if (visibleEmployees.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.textContent = "No employees match these filters.";
+        row.append(cell);
+        tableBody.append(row);
+        return;
+      }
+
+      visibleEmployees.forEach(employee => {
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = employee.name;
+
+        const emailCell = document.createElement("td");
+        emailCell.textContent = employee.email;
+
+        const departmentCell = document.createElement("td");
+        departmentCell.textContent = employee.department;
+
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+        status.className = `status ${employee.status.toLowerCase()}`;
+        status.textContent = employee.status;
+        statusCell.append(status);
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.dataset.id = employee.id;
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", `Delete ${employee.name}`);
+        actionCell.append(deleteButton);
+
+        row.append(nameCell, emailCell, departmentCell, statusCell, actionCell);
+        tableBody.append(row);
+      });
+    }
+
+    function render() {
+      renderEmployees();
+      updateCounts();
+    }
+
+    employeeForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const formData = new FormData(employeeForm);
+      const name = formData.get("name").trim();
+      const email = formData.get("email").trim().toLowerCase();
+      const department = formData.get("department");
+      const status = formData.get("status");
+
+      if (!name || !email || !department || !status) {
+        return;
+      }
+
+      emailInput.setCustomValidity("");
+      const duplicateEmail = employees.some(
+        employee => employee.email.toLowerCase() === email
+      );
+
+      if (duplicateEmail) {
+        emailInput.setCustomValidity("This email already exists.");
+        emailInput.reportValidity();
+        return;
+      }
+
+      const nextId = employees.reduce((highest, employee) => Math.max(highest, employee.id), 0) + 1;
+      employees.push({ id: nextId, name, email, department, status });
+      employeeForm.reset();
+      render();
+    });
+
+    tableBody.addEventListener("click", event => {
+      const deleteButton = event.target.closest(".delete-button");
+      if (!deleteButton) {
+        return;
+      }
+
+      const id = Number(deleteButton.dataset.id);
+      employees = employees.filter(employee => employee.id !== id);
+      render();
+    });
+
+    searchInput.addEventListener("input", renderEmployees);
+    departmentFilter.addEventListener("change", renderEmployees);
+    emailInput.addEventListener("input", () => {
+      emailInput.setCustomValidity("");
+    });
+
+    fetch("employees.json")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Could not load employees (${response.status})`);
+        }
+        return response.json();
+      })
+      .then(records => {
+        if (!Array.isArray(records)) {
+          throw new Error("Employee data must be an array");
+        }
+        employees = records;
+        loadMessage.hidden = true;
+        render();
+      })
+      .catch(error => {
+        loadMessage.textContent = error.message;
+        loadMessage.classList.add("error");
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Alex Morgan",
+    "email": "alex.morgan@example.test",
+    "department": "Engineering",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Jamie Lee",
+    "email": "jamie.lee@example.test",
+    "department": "Support",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Sam Taylor",
+    "email": "sam.taylor@example.test",
+    "department": "Operations",
+    "status": "Inactive"
+  },
+  {
+    "id": 4,
+    "name": "Riley Chen",
+    "email": "riley.chen@example.test",
+    "department": "Support",
+    "status": "Active"
+  },
+  {
+    "id": 5,
+    "name": "Jordan Ray",
+    "email": "jordan.ray@example.test",
+    "department": "Engineering",
+    "status": "Inactive"
+  }
+]
