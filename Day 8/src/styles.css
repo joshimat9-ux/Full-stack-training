@@ -1,0 +1,292 @@
+* { box-sizing: border-box; }
+
+:root {
+  color: #22364f;
+  background: #eef4f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body { margin: 0; min-width: 320px; background: #eef4f8; }
+
+.app-shell { min-height: 100vh; background: #eef4f8; }
+
+.topbar {
+  height: 65px;
+  color: #1d3d62 !important;
+  background: #eef4f8 !important;
+  border-bottom: 1px solid #eef4f8;
+}
+
+.topbar .MuiToolbar-root { min-height: 65px; padding-left: 28px; }
+
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  min-height: calc(100vh - 65px);
+}
+
+.sidebar { padding: 16px 14px; color: #fff; background: #1d3d62; }
+.sidebar-title { margin-bottom: 18px !important; font-size: 20px !important; }
+.sidebar-nav { display: grid; gap: 2px; }
+
+.sidebar-link {
+  justify-content: flex-start !important;
+  color: #fff !important;
+  font-size: 18px !important;
+  text-transform: none !important;
+  padding: 8px 3px !important;
+}
+
+.sidebar-link.active { text-decoration: underline; }
+.page-content { min-width: 0; padding: 12px 28px 32px 14px; }
+.page-title { color: #1d3d62; font-weight: 700 !important; margin-bottom: 18px !important; }
+
+.project-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #1d3d62;
+  font-size: 17px;
+}
+
+.project-filter .MuiTextField-root { background: #fff; }
+
+.table-wrap { width: 100%; overflow-x: auto; background: #fff; border: 1px solid #cbd6e3; }
+
+.project-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+  background: #fff;
+}
+
+.project-table th, .project-table td {
+  height: 38px;
+  padding: 8px 13px;
+  border-bottom: 1px solid #dce5ed;
+}
+
+.project-table th { background: #dce7f1; color: #1c2e43; }
+.project-table tbody tr:last-child td { border-bottom: 0; }
+.empty-state { text-align: center; color: #61758b; }
+
+.project-detail {
+  max-width: 700px;
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px solid #cbd6e3;
+  background: #fff;
+}
+
+.dashboard-cards .MuiCard-root { text-decoration: none; color: inherit; }
+.dashboard-card { height: 100%; }
+
+.add-employee { color: #0878eb !important; font-weight: 700 !important; text-transform: none !important; padding: 0 !important; margin: 0 0 10px 6px !important; }
+
+.employee-form {
+  display: grid;
+  gap: 12px;
+  max-width: 700px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #cbd6e3;
+  background: #fff;
+}
+
+.employee-form .MuiTextField-root { flex: 1; }
+.api-alert { margin-bottom: 12px; }
+.api-status { margin-top: 10px !important; color: #22364f; }
+.api-status .MuiButton-root { text-transform: none; }
+.employee-table { min-width: 520px; }
+.row-actions { display: flex; align-items: center; gap: 4px; }
+
+@media (max-width: 760px) {
+  .topbar { height: auto; }
+  .topbar .MuiToolbar-root { padding-left: 16px; }
+  .workspace-layout { display: block; min-height: 0; }
+  .sidebar { padding: 12px 16px; }
+  .sidebar-title { margin-bottom: 8px !important; }
+  .sidebar-nav { display: flex; gap: 14px; }
+  .page-content { padding: 13px 12px 24px; }
+  .project-filter { align-items: stretch; flex-direction: column; }
+  .project-filter .MuiTextField-root { width: 100%; }
+  .project-table { min-width: 520px; }
+}
+
+/* Day 8 leave management */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 16px;
+  margin: 8px 0 10px;
+}
+
+.summary-card {
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid #cbd6e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d3d62;
+  font-size: 18px;
+}
+
+.summary-card b { font-size: 20px; }
+
+.leave-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 10px;
+  color: #1d3d62;
+  font-size: 17px;
+}
+
+.leave-toolbar .leave-search {
+  width: 62px;
+}
+
+.leave-toolbar .leave-search .MuiOutlinedInput-notchedOutline,
+.leave-toolbar .leave-status-filter .MuiOutlinedInput-notchedOutline {
+  border: 0;
+}
+
+.leave-toolbar .leave-search .MuiOutlinedInput-root,
+.leave-toolbar .leave-status-filter .MuiOutlinedInput-root {
+  font-size: 17px;
+  color: #1d3d62;
+}
+
+.leave-toolbar .leave-status-filter {
+  width: 118px;
+}
+
+.leave-toolbar .leave-status-filter .MuiSelect-select {
+  padding-left: 2px;
+}
+
+.filter-prefix {
+  white-space: nowrap;
+  margin-left: -2px;
+}
+
+.add-leave {
+  color: #0878eb !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  padding: 2px 0 !important;
+  margin-bottom: 10px !important;
+}
+
+.leave-form {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 14px 16px;
+  border: 0;
+  border-bottom: 1px solid #cbd6e3;
+  background: #fff;
+}
+
+.leave-form > .MuiStack-root {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.leave-form .MuiTextField-root { flex: 1; }
+
+.leave-form .leave-employee-field {
+  flex: 1 1 190px;
+  min-width: 190px;
+}
+
+.leave-form .leave-date-field {
+  flex: 1 1 175px;
+  min-width: 175px;
+}
+
+.leave-form .leave-date-field .MuiInputBase-input {
+  min-width: 145px;
+  padding-top: 16px;
+  padding-bottom: 15px;
+  font-size: 16px;
+}
+
+.leave-form .leave-date-field .MuiInputBase-root {
+  min-height: 56px;
+}
+
+.leave-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #cbd6e3;
+}
+
+.leave-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.leave-table th,
+.leave-table td {
+  height: 38px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #dce5ed;
+}
+
+.leave-table th { background: #dce7f1; color: #1c2e43; }
+.leave-table tbody tr:last-child td { border-bottom: 0; }
+.employee-link {
+  color: #22364f !important;
+  text-transform: none !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  font-weight: 400 !important;
+}
+.table-state { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 180px; color: #61758b; background: #fff; }
+
+.leave-detail {
+  max-width: 700px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #cbd6e3;
+  background: #fff;
+}
+
+.leave-detail dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 10px;
+}
+
+.leave-detail dt { font-weight: 700; }
+.leave-detail dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .summary-cards { grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 8px; }
+  .leave-toolbar { flex-direction: column; }
+  .leave-toolbar .MuiTextField-root:first-child { min-width: 0; }
+  .leave-detail dl { grid-template-columns: 110px 1fr; }
+  .leave-form > .MuiStack-root {
+    flex-wrap: wrap;
+  }
+  .leave-form .leave-employee-field {
+    flex-basis: auto;
+    width: 100%;
+    min-width: 0;
+  }
+  .leave-form .leave-date-field {
+    flex-basis: auto;
+    width: 100%;
+    min-width: 0;
+  }
+}
